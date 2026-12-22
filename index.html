@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FY Engineering Interactive Quiz App</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen selection:bg-indigo-500/30 selection:text-indigo-200">
+
+  <!-- Main App Container -->
+  <div class="max-w-4xl mx-auto px-4 py-6 sm:py-10 min-h-screen flex flex-col justify-between">
+    
+    <!-- Top Branding Bar -->
+    <header class="flex items-center justify-between mb-6 sm:mb-8">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 shadow-lg shadow-indigo-500/10">
+          <!-- Academic Cap Icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">FY Engineering Quiz</h1>
+          <p class="text-xs text-slate-400">Interactive Mini-Project</p>
+        </div>
+      </div>
+
+      <!-- Subtle Status Pill -->
+      <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-900 border border-slate-800 text-slate-300">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        First-Year Curriculum
+      </span>
+    </header>
+
+    <!-- Main Dynamic Views Wrapper -->
+    <main class="flex-grow flex flex-col justify-center">
+
+      <!-- =========================================================
+           1. SUBJECT SELECTION HOME SCREEN
+      ========================================================== -->
+      <section id="home-screen" class="space-y-6 transition-all duration-300">
+        <div class="text-center sm:text-left space-y-2">
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            Select a Subject to Begin
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base max-w-2xl">
+            Test your fundamentals across core First-Year Engineering subjects with timed questions, instant score analytics, and detailed explanations.
+          </p>
+        </div>
+
+        <!-- Subject Cards Grid -->
+        <div id="subject-cards" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Subject cards are dynamically rendered by JS -->
+        </div>
+
+        <!-- Rules & Settings Card -->
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+            <h3 class="text-sm font-semibold uppercase tracking-wider text-indigo-400">Quiz Overview & Rules</h3>
+            <!-- Instant Feedback Toggle -->
+            <label class="inline-flex items-center cursor-pointer gap-3 self-start sm:self-auto">
+              <span class="text-xs sm:text-sm text-slate-300 font-medium">Instant Feedback</span>
+              <div class="relative">
+                <input type="checkbox" id="instant-feedback-toggle" class="sr-only peer" checked>
+                <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+              </div>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+            <div class="flex items-start gap-3">
+              <div class="p-2 rounded-lg bg-amber-500/10 text-amber-400 shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div>
+                <p class="font-semibold text-slate-200">30s Per Question</p>
+                <p class="text-xs text-slate-400 mt-0.5">Auto-advances when the countdown reaches zero.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <div class="p-2 rounded-lg bg-emerald-500/10 text-emerald-400 shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                </svg>
+              </div>
+              <div>
+                <p class="font-semibold text-slate-200">Instant Scoring</p>
+                <p class="text-xs text-slate-400 mt-0.5">Live accuracy tracking with performance grades.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <div class="p-2 rounded-lg bg-indigo-500/10 text-indigo-400 shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+              </div>
+              <div>
+                <p class="font-semibold text-slate-200">Full Answer Review</p>
+                <p class="text-xs text-slate-400 mt-0.5">Review every question with technical explanations.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p id="selected-subject-hint" class="text-xs sm:text-sm text-slate-400">
+              Selected: <span class="text-indigo-300 font-semibold">Basic Electrical & Electronics Engineering</span>
+            </p>
+            <button id="start-quiz-btn" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-[0.98] text-white font-semibold shadow-lg shadow-indigo-600/25 transition-all flex items-center justify-center gap-2">
+              <span>Start Quiz</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           2. ACTIVE QUIZ SCREEN
+      ========================================================== -->
+      <section id="quiz-screen" class="hidden space-y-6">
+        <!-- Quiz Header Card -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-lg space-y-4">
+          <div class="flex items-center justify-between gap-4">
+            <div class="space-y-1 min-w-0">
+              <span id="quiz-subject-badge" class="inline-block px-2.5 py-1 rounded-md text-xs font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/20 truncate max-w-full">
+                Subject Name
+              </span>
+              <p id="question-counter" class="text-sm font-medium text-slate-400">
+                Question 1 of 6
+              </p>
+            </div>
+
+            <!-- Circular Countdown Timer -->
+            <div class="relative flex items-center justify-center w-14 h-14 shrink-0">
+              <svg class="w-14 h-14 -rotate-90" viewBox="0 0 56 56">
+                <circle cx="28" cy="28" r="24" fill="none" stroke="currentColor" stroke-width="4" class="text-slate-800" />
+                <circle id="timer-ring" cx="28" cy="28" r="24" fill="none" stroke="currentColor" stroke-width="4"
+                        stroke-dasharray="150.796" stroke-dashoffset="0" stroke-linecap="round"
+                        class="text-indigo-500 transition-all duration-1000 ease-linear" />
+              </svg>
+              <span id="timer-text" class="absolute text-sm font-bold text-white tabular-nums">30s</span>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-indigo-500 rounded-full transition-all duration-300" style="width: 16%"></div>
+          </div>
+        </div>
+
+        <!-- Question & Options Card -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-7 shadow-xl space-y-6">
+          <div class="space-y-3">
+            <span id="question-topic" class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              Topic Tag
+            </span>
+            <h2 id="question-text" class="text-lg sm:text-xl font-semibold text-white leading-relaxed">
+              Question text loads here...
+            </h2>
+          </div>
+
+          <!-- Options Container -->
+          <div id="options-container" class="grid grid-cols-1 gap-3">
+            <!-- Option cards rendered by JS -->
+          </div>
+
+          <!-- Instant Feedback Banner (Visible only if Instant Feedback is enabled & option selected) -->
+          <div id="instant-feedback-box" class="hidden rounded-xl p-4 border text-sm leading-relaxed">
+            <p id="instant-feedback-title" class="font-semibold mb-1"></p>
+            <p id="instant-feedback-explanation" class="text-slate-300 text-xs sm:text-sm"></p>
+          </div>
+
+          <!-- Quiz Navigation Footer -->
+          <div class="pt-2 flex items-center justify-between gap-4 border-t border-slate-800">
+            <button id="quit-quiz-btn" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
+              Exit Quiz
+            </button>
+
+            <button id="next-question-btn" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold text-sm shadow-lg shadow-indigo-600/20 transition-all flex items-center gap-2" disabled>
+              <span id="next-btn-label">Next Question</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           3. RESULTS & INSTANT SCORE DASHBOARD
+      ========================================================== -->
+      <section id="results-screen" class="hidden space-y-6">
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl text-center space-y-6">
+          <div class="space-y-2">
+            <span id="result-subject-name" class="text-xs font-semibold uppercase tracking-wider text-indigo-400">
+              Subject Completed
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Quiz Results</h2>
+          </div>
+
+          <!-- Score Circle & Badge -->
+          <div class="flex flex-col items-center justify-center gap-3 py-2">
+            <div class="w-32 h-32 rounded-full bg-slate-950 border-4 border-indigo-500/40 flex flex-col items-center justify-center shadow-inner">
+              <span id="result-percentage" class="text-3xl font-extrabold text-white">83%</span>
+              <span id="result-score-fraction" class="text-xs font-medium text-slate-400 mt-0.5">5 / 6</span>
+            </div>
+            <span id="result-badge" class="px-4 py-1.5 rounded-full text-sm font-bold border">
+              Distinction
+            </span>
+            <p class="text-xs sm:text-sm text-slate-400">
+              Total Time Taken: <span id="result-time-taken" class="text-slate-200 font-semibold">1m 12s</span>
+            </p>
+          </div>
+
+          <!-- Breakdown Stats Grid -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-lg mx-auto">
+            <div class="bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-3 sm:p-4">
+              <p class="text-2xl font-bold text-emerald-400" id="stat-correct">0</p>
+              <p class="text-xs text-emerald-300/80 font-medium mt-1">Correct</p>
+            </div>
+            <div class="bg-rose-500/10 border border-rose-500/20 rounded-xl p-3 sm:p-4">
+              <p class="text-2xl font-bold text-rose-400" id="stat-incorrect">0</p>
+              <p class="text-xs text-rose-300/80 font-medium mt-1">Incorrect</p>
+            </div>
+            <div class="bg-slate-800/70 border border-slate-700 rounded-xl p-3 sm:p-4">
+              <p class="text-2xl font-bold text-slate-300" id="stat-unanswered">0</p>
+              <p class="text-xs text-slate-400 font-medium mt-1">Unanswered</p>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button id="review-answers-btn" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-lg shadow-indigo-600/20 transition-all">
+              Review Answers
+            </button>
+            <button id="retake-quiz-btn" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-semibold text-sm border border-slate-700 transition-all">
+              Retake Quiz
+            </button>
+            <button id="choose-subject-btn" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-transparent hover:bg-slate-800/80 text-slate-300 font-semibold text-sm border border-slate-800 transition-all">
+              Choose Another Subject
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           4. DETAILED ANSWER REVIEW SCREEN
+      ========================================================== -->
+      <section id="review-screen" class="hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5">
+          <div>
+            <h2 class="text-xl font-bold text-white">Detailed Answer Review</h2>
+            <p id="review-subtitle" class="text-xs sm:text-sm text-slate-400 mt-0.5">Reviewing all questions and explanations</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="back-to-results-btn" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold border border-slate-700 transition-colors">
+              Back to Results
+            </button>
+            <button id="review-home-btn" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold transition-colors">
+              Home
+            </button>
+          </div>
+        </div>
+
+        <!-- Review List Container -->
+        <div id="review-list" class="space-y-4">
+          <!-- Review cards rendered by JS -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-8 pt-4 border-t border-slate-900 text-center text-xs text-slate-500">
+      Built with HTML, Tailwind CSS &amp; Vanilla JavaScript &bull; FY Engineering Mini-Project
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT LOGIC (Modular & Beginner-Friendly)
+  ========================================================== -->
+  <script>
+    /*****************************************************************
+     * 1. QUESTION BANK DATA
+     * Easily add, edit, or remove subjects and questions here.
+     *****************************************************************/
+    const QUIZ_DATA = [
+      {
+        id: 'beede',
+        shortName: 'BEEDE',
+        name: 'Basic Electrical & Electronics Engineering',
+        description: 'Series R-L-C resonance, Thevenin’s theorem, KCL/Ohm’s law, CRO, and PN-junction diodes.',
+        icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>`,
+        questions: [
+          {
+            topic: 'Series R-L-C Resonance',
+            question: 'In a series R-L-C circuit at resonance, what is the total impedance (Z) of the circuit?',
+            options: [
+              'Zero',
+              'Minimum and purely resistive (Z = R)',
+              'Maximum and purely inductive',
+              'Infinite'
+            ],
+            correctIndex: 1,
+            explanation: 'At series resonance, inductive reactance equals capacitive reactance (XL = XC), so they cancel out. The net impedance reduces to its minimum value Z = R, resulting in maximum current.'
+          },
+          {
+            topic: 'Thevenin’s Theorem',
+            question: 'According to Thevenin’s Theorem, any linear two-terminal network can be replaced by an equivalent circuit consisting of:',
+            options: [
+              'A current source in parallel with a resistor',
+              'A voltage source in parallel with a resistor',
+              'A voltage source (Vth) in series with a resistor (Rth)',
+              'Two resistors in series without any source'
+            ],
+            correctIndex: 2,
+            explanation: 'Thevenin’s equivalent simplifies a complex linear network into a single open-circuit voltage source (Vth) connected in series with the equivalent resistance (Rth).'
+          },
+          {
+            topic: 'Kirchhoff’s Laws',
+            question: 'Kirchhoff’s Current Law (KCL) states that the algebraic sum of currents at any node is zero. This law is based on the conservation of:',
+            options: [
+              'Energy',
+              'Electric Charge',
+              'Momentum',
+              'Magnetic Flux'
+            ],
+            correctIndex: 1,
+            explanation: 'KCL is a direct consequence of the conservation of electric charge: charge cannot accumulate at a circuit node, so total incoming current must equal total outgoing current.'
+          },
+          {
+            topic: 'Ohm’s Law & Power',
+            question: 'A 12 V DC source is connected across a 4 Ω resistor. What is the power dissipated by the resistor?',
+            options: [
+              '3 W',
+              '16 W',
+              '36 W',
+              '48 W'
+            ],
+            correctIndex: 2,
+            explanation: 'Using Ohm’s law, I = V / R = 12 / 4 = 3 A. Power dissipated is P = V × I = 12 × 3 = 36 W (or directly via P = V² / R = 144 / 4 = 36 W).'
+          },
+          {
+            topic: 'CRO Measurements',
+            question: 'On a Cathode Ray Oscilloscope (CRO), a sine wave spans 4 vertical divisions from peak to peak with the vertical scale set to 2 V/div. What is the peak-to-peak voltage?',
+            options: [
+              '2 V',
+              '4 V',
+              '8 V',
+              '16 V'
+            ],
+            correctIndex: 2,
+            explanation: 'Peak-to-peak voltage on a CRO is calculated by multiplying the number of vertical divisions by the Volts/Div setting: 4 div × 2 V/div = 8 Vpp.'
+          },
+          {
+            topic: 'Semiconductors & Diodes',
+            question: 'What is the approximate forward cut-in (barrier potential) voltage of a standard Silicon (Si) PN-junction diode at room temperature?',
+            options: [
+              '0.3 V',
+              '0.7 V',
+              '1.5 V',
+              '5.0 V'
+            ],
+            correctIndex: 1,
+            explanation: 'A silicon PN-junction diode has a barrier potential of approximately 0.7 V (compared to ~0.3 V for germanium), above which forward current rises rapidly.'
+          }
+        ]
+      },
+      {
+        id: 'maths',
+        shortName: 'Engg. Maths',
+        name: 'Engineering Mathematics',
+        description: 'Taylor’s series, Hermitian matrices, eigenvalues, Newton-Raphson, and Simpson’s rule.',
+        icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>`,
+        questions: [
+          {
+            topic: 'Taylor’s Series Expansion',
+            question: 'Which of the following is the correct Maclaurin series (Taylor series about x = 0) expansion for eˣ?',
+            options: [
+              '1 - x + x²/2! - x³/3! + ...',
+              '1 + x + x²/2! + x³/3! + ...',
+              'x - x³/3! + x⁵/5! - ...',
+              '1 - x²/2! + x⁴/4! - ...'
+            ],
+            correctIndex: 1,
+            explanation: 'Since all derivatives of eˣ equal eˣ and e⁰ = 1, its Maclaurin series is Σ (xⁿ / n!) = 1 + x + x²/2! + x³/3! + ...'
+          },
+          {
+            topic: 'Complex-Number Matrices',
+            question: 'A square matrix A with complex entries is called a Hermitian matrix if it satisfies which condition?',
+            options: [
+              'A = Aᵀ (equal to its transpose)',
+              'A = -Aᵀ (equal to its negative transpose)',
+              'A = Aᴴ (equal to its conjugate transpose)',
+              'A · Aᴴ = I (inverse equals conjugate transpose)'
+            ],
+            correctIndex: 2,
+            explanation: 'A complex square matrix is Hermitian if it equals its own conjugate transpose (A = Aᴴ or (Ā)ᵀ). All diagonal elements of a Hermitian matrix are strictly real.'
+          },
+          {
+            topic: 'Eigenvalues',
+            question: 'For any square matrix A, the sum of all its eigenvalues is always equal to:',
+            options: [
+              'The determinant of A',
+              'The rank of A',
+              'The trace of A (sum of main diagonal elements)',
+              'Zero'
+            ],
+            correctIndex: 2,
+            explanation: 'A fundamental property of eigenvalues is that their sum equals the trace of the matrix (sum of main diagonal entries), while their product equals the determinant.'
+          },
+          {
+            topic: 'Numerical Methods',
+            question: 'Which iterative formula is used in the Newton-Raphson method to find a root of f(x) = 0?',
+            options: [
+              'xₙ₊₁ = xₙ + f(xₙ) / f\'(xₙ)',
+              'xₙ₊₁ = xₙ - f(xₙ) / f\'(xₙ)',
+              'xₙ₊₁ = xₙ - f\'(xₙ) / f(xₙ)',
+              'xₙ₊₁ = (a + b) / 2'
+            ],
+            correctIndex: 1,
+            explanation: 'Newton-Raphson uses the tangent line at xₙ to approximate the root, yielding xₙ₊₁ = xₙ - f(xₙ) / f\'(xₙ), which offers fast quadratic convergence.'
+          },
+          {
+            topic: 'Numerical Integration',
+            question: 'To apply Simpson’s 1/3 Rule for numerical integration, the number of equal sub-intervals (n) must be:',
+            options: [
+              'Any positive integer',
+              'An odd integer',
+              'An even integer (multiple of 2)',
+              'A multiple of 3'
+            ],
+            correctIndex: 2,
+            explanation: 'Simpson’s 1/3 rule fits parabolic arcs over pairs of adjacent sub-intervals, so the total number of sub-intervals n must be an even integer.'
+          }
+        ]
+      },
+      {
+        id: 'programming',
+        shortName: 'C & Python',
+        name: 'C & Python Programming',
+        description: 'Loops (range/for), conditionals (if-else), functions & parameters, and core data types.',
+        icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>`,
+        questions: [
+          {
+            topic: 'Python Loops (range)',
+            question: 'What sequence of numbers does the Python loop `for i in range(1, 5):` iterate over?',
+            options: [
+              '1, 2, 3, 4, 5',
+              '0, 1, 2, 3, 4',
+              '1, 2, 3, 4',
+              '1, 3, 5'
+            ],
+            correctIndex: 2,
+            explanation: 'In Python, range(start, stop) includes the start value (1) and excludes the stop value (5), producing 1, 2, 3, and 4.'
+          },
+          {
+            topic: 'C Conditionals (if-else)',
+            question: 'In C programming, how does an `if (condition)` statement evaluate an integer expression?',
+            options: [
+              'Only 1 is true; all other numbers are false',
+              '0 is false; any non-zero integer is true',
+              'Negative numbers are false; positive numbers are true',
+              'C does not allow integers inside an if condition'
+            ],
+            correctIndex: 1,
+            explanation: 'In C, 0 represents logical false, whereas any non-zero value (positive or negative) evaluates to logical true inside conditional statements.'
+          },
+          {
+            topic: 'Functions & Parameters (C)',
+            question: 'In C, when an argument is passed to a function using "Call by Value", what happens if the function modifies that parameter?',
+            options: [
+              'The original variable in the caller is updated',
+              'A compilation error occurs',
+              'Only the local copy inside the function changes; the original variable is unaffected',
+              'The variable is automatically converted to a pointer'
+            ],
+            correctIndex: 2,
+            explanation: 'Call by value passes a copy of the variable’s value to the function. Changes made to the formal parameter stay local and do not alter the caller’s variable.'
+          },
+          {
+            topic: 'Python Data Types',
+            question: 'Which of the following Python built-in data types is ordered and immutable (cannot be modified after creation)?',
+            options: [
+              'list',
+              'dict',
+              'set',
+              'tuple'
+            ],
+            correctIndex: 3,
+            explanation: 'A Python tuple preserves element order and is immutable, meaning its elements cannot be added, removed, or changed once created.'
+          },
+          {
+            topic: 'C Data Types & Operators',
+            question: 'What is the result of the integer division expression `7 / 2` in C?',
+            options: [
+              '3.5',
+              '3',
+              '4',
+              '1'
+            ],
+            correctIndex: 1,
+            explanation: 'When both operands of the / operator in C are integers, integer division is performed and the fractional part (.5) is truncated, yielding 3.'
+          }
+        ]
+      }
+    ];
+
+    /*****************************************************************
+     * 2. APPLICATION STATE VARIABLES
+     *****************************************************************/
+    const QUESTION_TIME_LIMIT = 30; // seconds per question
+    const RING_CIRCUMFERENCE = 2 * Math.PI * 24; // ~150.796 for SVG circle r=24
+
+    let state = {
+      selectedSubjectId: QUIZ_DATA[0].id,
+      currentSubject: null,
+      currentQuestionIndex: 0,
+      userAnswers: [], // Stores { selectedIndex: number|null, isCorrect: boolean, timedOut: boolean }
+      score: 0,
+      timeLeft: QUESTION_TIME_LIMIT,
+      timerInterval: null,
+      quizStartTime: null,
+      totalTimeSeconds: 0,
+      instantFeedback: true,
+      questionLocked: false
+    };
+
+    /*****************************************************************
+     * 3. DOM ELEMENT REFERENCES
+     *****************************************************************/
+    const screens = {
+      home: document.getElementById('home-screen'),
+      quiz: document.getElementById('quiz-screen'),
+      results: document.getElementById('results-screen'),
+      review: document.getElementById('review-screen')
+    };
+
+    const subjectCardsContainer = document.getElementById('subject-cards');
+    const selectedSubjectHint = document.getElementById('selected-subject-hint');
+    const instantFeedbackToggle = document.getElementById('instant-feedback-toggle');
+    const startQuizBtn = document.getElementById('start-quiz-btn');
+
+    // Quiz Screen Elements
+    const quizSubjectBadge = document.getElementById('quiz-subject-badge');
+    const questionCounter = document.getElementById('question-counter');
+    const progressBar = document.getElementById('progress-bar');
+    const timerRing = document.getElementById('timer-ring');
+    const timerText = document.getElementById('timer-text');
+    const questionTopic = document.getElementById('question-topic');
+    const questionText = document.getElementById('question-text');
+    const optionsContainer = document.getElementById('options-container');
+    const instantFeedbackBox = document.getElementById('instant-feedback-box');
+    const instantFeedbackTitle = document.getElementById('instant-feedback-title');
+    const instantFeedbackExplanation = document.getElementById('instant-feedback-explanation');
+    const quitQuizBtn = document.getElementById('quit-quiz-btn');
+    const nextQuestionBtn = document.getElementById('next-question-btn');
+    const nextBtnLabel = document.getElementById('next-btn-label');
+
+    // Results Screen Elements
+    const resultSubjectName = document.getElementById('result-subject-name');
+    const resultPercentage = document.getElementById('result-percentage');
+    const resultScoreFraction = document.getElementById('result-score-fraction');
+    const resultBadge = document.getElementById('result-badge');
+    const resultTimeTaken = document.getElementById('result-time-taken');
+    const statCorrect = document.getElementById('stat-correct');
+    const statIncorrect = document.getElementById('stat-incorrect');
+    const statUnanswered = document.getElementById('stat-unanswered');
+    const reviewAnswersBtn = document.getElementById('review-answers-btn');
+    const retakeQuizBtn = document.getElementById('retake-quiz-btn');
+    const chooseSubjectBtn = document.getElementById('choose-subject-btn');
+
+    // Review Screen Elements
+    const reviewSubtitle = document.getElementById('review-subtitle');
+    const reviewList = document.getElementById('review-list');
+    const backToResultsBtn = document.getElementById('back-to-results-btn');
+    const reviewHomeBtn = document.getElementById('review-home-btn');
+
+    /*****************************************************************
+     * 4. VIEW NAVIGATION HELPER
+     *****************************************************************/
+    function showScreen(screenKey) {
+      Object.values(screens).forEach((el) => el.classList.add('hidden'));
+      screens[screenKey].classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /*****************************************************************
+     * 5. HOME SCREEN RENDERING
+     *****************************************************************/
+    function renderSubjectCards() {
+      subjectCardsContainer.innerHTML = '';
+
+      QUIZ_DATA.forEach((subject) => {
+        const isSelected = subject.id === state.selectedSubjectId;
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `text-left p-5 rounded-2xl border transition-all duration-200 flex flex-col justify-between gap-4 focus:outline-none ${
+          isSelected
+            ? 'bg-indigo-600/15 border-indigo-500 ring-2 ring-indigo-500/40 shadow-lg shadow-indigo-500/10'
+            : 'bg-slate-900/80 border-slate-800 hover:border-slate-700 hover:bg-slate-900'
+        }`;
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center ${
+              isSelected ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-indigo-400'
+            }">
+              ${subject.icon}
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${
+              isSelected ? 'bg-indigo-500/20 text-indigo-200' : 'bg-slate-800 text-slate-400'
+            }">
+              ${subject.questions.length} Qs
+            </span>
+          </div>
+          <div>
+            <h3 class="font-bold text-base text-white leading-snug">${subject.name}</h3>
+            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">${subject.description}</p>
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          state.selectedSubjectId = subject.id;
+          renderSubjectCards();
+          updateSelectedSubjectHint();
+        });
+
+        subjectCardsContainer.appendChild(card);
+      });
+    }
+
+    function updateSelectedSubjectHint() {
+      const subject = QUIZ_DATA.find((s) => s.id === state.selectedSubjectId);
+      if (subject) {
+        selectedSubjectHint.innerHTML = `Selected: <span class="text-indigo-300 font-semibold">${subject.name}</span> (${subject.questions.length} Questions)`;
+      }
+    }
+
+    /*****************************************************************
+     * 6. QUIZ LIFECYCLE & TIMER LOGIC
+     *****************************************************************/
+    function startQuiz() {
+      const subject = QUIZ_DATA.find((s) => s.id === state.selectedSubjectId);
+      if (!subject) return;
+
+      state.currentSubject = subject;
+      state.currentQuestionIndex = 0;
+      state.userAnswers = [];
+      state.score = 0;
+      state.instantFeedback = instantFeedbackToggle.checked;
+      state.quizStartTime = Date.now();
+      state.questionLocked = false;
+
+      quizSubjectBadge.textContent = subject.name;
+      showScreen('quiz');
+      renderQuestion();
+    }
+
+    function startTimer() {
+      clearInterval(state.timerInterval);
+      state.timeLeft = QUESTION_TIME_LIMIT;
+      updateTimerUI();
+
+      state.timerInterval = setInterval(() => {
+        state.timeLeft--;
+        updateTimerUI();
+
+        if (state.timeLeft <= 0) {
+          clearInterval(state.timerInterval);
+          handleTimeUp();
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      timerText.textContent = `${state.timeLeft}s`;
+      const progressRatio = state.timeLeft / QUESTION_TIME_LIMIT;
+      const offset = RING_CIRCUMFERENCE * (1 - progressRatio);
+      timerRing.style.strokeDashoffset = offset;
+
+      // Color-shifting indicator: Indigo (>= 10s), Amber (< 10s), Red (< 5s)
+      timerRing.classList.remove('text-indigo-500', 'text-amber-400', 'text-rose-500');
+      timerText.classList.remove('text-white', 'text-amber-300', 'text-rose-400');
+
+      if (state.timeLeft <= 5) {
+        timerRing.classList.add('text-rose-500');
+        timerText.classList.add('text-rose-400');
+      } else if (state.timeLeft <= 10) {
+        timerRing.classList.add('text-amber-400');
+        timerText.classList.add('text-amber-300');
+      } else {
+        timerRing.classList.add('text-indigo-500');
+        timerText.classList.add('text-white');
+      }
+    }
+
+    function handleTimeUp() {
+      if (state.questionLocked) return;
+      state.questionLocked = true;
+
+      // Record unanswered / timed out
+      state.userAnswers[state.currentQuestionIndex] = {
+        selectedIndex: null,
+        isCorrect: false,
+        timedOut: true
+      };
+
+      // Auto-advance after a brief pause so the user sees 0s
+      setTimeout(() => {
+        moveToNextQuestion();
+      }, 450);
+    }
+
+    /*****************************************************************
+     * 7. QUESTION & OPTIONS RENDERING
+     *****************************************************************/
+    function renderQuestion() {
+      const subject = state.currentSubject;
+      const qIndex = state.currentQuestionIndex;
+      const q = subject.questions[qIndex];
+      const total = subject.questions.length;
+
+      state.questionLocked = false;
+
+      // Update header & progress bar
+      questionCounter.textContent = `Question ${qIndex + 1} of ${total}`;
+      progressBar.style.width = `${((qIndex + 1) / total) * 100}%`;
+      questionTopic.textContent = q.topic;
+      questionText.textContent = q.question;
+
+      // Reset feedback box & next button
+      instantFeedbackBox.classList.add('hidden');
+      nextQuestionBtn.disabled = true;
+      nextBtnLabel.textContent = qIndex === total - 1 ? 'Finish Quiz' : 'Next Question';
+
+      // Render 4 option cards (A, B, C, D)
+      const letters = ['A', 'B', 'C', 'D'];
+      optionsContainer.innerHTML = '';
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.index = idx;
+        btn.className =
+          'option-card w-full text-left p-4 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800/80 hover:border-indigo-500/50 transition-all duration-150 flex items-center gap-3.5 group focus:outline-none';
+
+        btn.innerHTML = `
+          <span class="option-badge w-8 h-8 rounded-lg bg-slate-800 group-hover:bg-indigo-600/20 group-hover:text-indigo-300 text-slate-300 font-bold text-sm flex items-center justify-center shrink-0 transition-colors">
+            ${letters[idx]}
+          </span>
+          <span class="text-sm sm:text-base text-slate-200 font-medium leading-snug">${optText}</span>
+        `;
+
+        btn.addEventListener('click', () => handleOptionSelect(idx));
+        optionsContainer.appendChild(btn);
+      });
+
+      startTimer();
+    }
+
+    function handleOptionSelect(selectedIndex) {
+      // If instant feedback is ON, lock after first click; if OFF, allow changing before clicking Next
+      if (state.questionLocked && state.instantFeedback) return;
+
+      const q = state.currentSubject.questions[state.currentQuestionIndex];
+      const isCorrect = selectedIndex === q.correctIndex;
+
+      // Save user's answer
+      state.userAnswers[state.currentQuestionIndex] = {
+        selectedIndex,
+        isCorrect,
+        timedOut: false
+      };
+
+      const optionButtons = optionsContainer.querySelectorAll('.option-card');
+
+      if (state.instantFeedback) {
+        // Lock question & stop timer immediately
+        state.questionLocked = true;
+        clearInterval(state.timerInterval);
+
+        optionButtons.forEach((btn, idx) => {
+          btn.disabled = true;
+          btn.classList.remove('hover:bg-slate-800/80', 'hover:border-indigo-500/50');
+
+          if (idx === q.correctIndex) {
+            btn.classList.remove('border-slate-800', 'bg-slate-950/60');
+            btn.classList.add('border-emerald-500', 'bg-emerald-500/15');
+            btn.querySelector('.option-badge').classList.add('bg-emerald-500', 'text-white');
+          } else if (idx === selectedIndex && !isCorrect) {
+            btn.classList.remove('border-slate-800', 'bg-slate-950/60');
+            btn.classList.add('border-rose-500', 'bg-rose-500/15');
+            btn.querySelector('.option-badge').classList.add('bg-rose-500', 'text-white');
+          } else {
+            btn.classList.add('opacity-50');
+          }
+        });
+
+        // Show instant explanation
+        instantFeedbackBox.classList.remove(
+          'hidden',
+          'bg-emerald-500/10',
+          'border-emerald-500/30',
+          'bg-rose-500/10',
+          'border-rose-500/30'
+        );
+
+        if (isCorrect) {
+          instantFeedbackBox.classList.add('bg-emerald-500/10', 'border-emerald-500/30');
+          instantFeedbackTitle.textContent = 'Correct Answer!';
+          instantFeedbackTitle.className = 'font-semibold mb-1 text-emerald-400';
+        } else {
+          instantFeedbackBox.classList.add('bg-rose-500/10', 'border-rose-500/30');
+          instantFeedbackTitle.textContent = 'Incorrect Answer';
+          instantFeedbackTitle.className = 'font-semibold mb-1 text-rose-400';
+        }
+        instantFeedbackExplanation.textContent = q.explanation;
+      } else {
+        // Standard selection mode (no immediate right/wrong reveal)
+        optionButtons.forEach((btn, idx) => {
+          const badge = btn.querySelector('.option-badge');
+          if (idx === selectedIndex) {
+            btn.classList.remove('border-slate-800', 'bg-slate-950/60');
+            btn.classList.add('border-indigo-500', 'bg-indigo-600/20');
+            badge.classList.remove('bg-slate-800', 'text-slate-300');
+            badge.classList.add('bg-indigo-600', 'text-white');
+          } else {
+            btn.classList.add('border-slate-800', 'bg-slate-950/60');
+            btn.classList.remove('border-indigo-500', 'bg-indigo-600/20');
+            badge.classList.add('bg-slate-800', 'text-slate-300');
+            badge.classList.remove('bg-indigo-600', 'text-white');
+          }
+        });
+      }
+
+      nextQuestionBtn.disabled = false;
+    }
+
+    function moveToNextQuestion() {
+      clearInterval(state.timerInterval);
+
+      if (state.currentQuestionIndex < state.currentSubject.questions.length - 1) {
+        state.currentQuestionIndex++;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    /*****************************************************************
+     * 8. RESULTS DASHBOARD CALCULATION & RENDERING
+     *****************************************************************/
+    function finishQuiz() {
+      clearInterval(state.timerInterval);
+      state.totalTimeSeconds = Math.max(1, Math.round((Date.now() - state.quizStartTime) / 1000));
+
+      const total = state.currentSubject.questions.length;
+      let correctCount = 0;
+      let incorrectCount = 0;
+      let unansweredCount = 0;
+
+      for (let i = 0; i < total; i++) {
+        const ans = state.userAnswers[i];
+        if (!ans || ans.selectedIndex === null) {
+          unansweredCount++;
+        } else if (ans.isCorrect) {
+          correctCount++;
+        } else {
+          incorrectCount++;
+        }
+      }
+
+      state.score = correctCount;
+      const percentage = Math.round((correctCount / total) * 100);
+
+      // Determine performance badge
+      let badgeText = 'Needs Revision';
+      let badgeClasses = 'bg-rose-500/15 text-rose-300 border-rose-500/30';
+
+      if (percentage >= 80) {
+        badgeText = 'Distinction';
+        badgeClasses = 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
+      } else if (percentage >= 60) {
+        badgeText = 'First Class';
+        badgeClasses = 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30';
+      } else if (percentage >= 40) {
+        badgeText = 'Pass Class';
+        badgeClasses = 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+      }
+
+      // Format total time taken
+      const mins = Math.floor(state.totalTimeSeconds / 60);
+      const secs = state.totalTimeSeconds % 60;
+      const timeFormatted = mins > 0 ? `${mins}m ${secs}s` : `${secs}s`;
+
+      // Update Results DOM
+      resultSubjectName.textContent = state.currentSubject.name;
+      resultPercentage.textContent = `${percentage}%`;
+      resultScoreFraction.textContent = `${correctCount} / ${total}`;
+      resultBadge.textContent = badgeText;
+      resultBadge.className = `px-4 py-1.5 rounded-full text-sm font-bold border ${badgeClasses}`;
+      resultTimeTaken.textContent = timeFormatted;
+
+      statCorrect.textContent = correctCount;
+      statIncorrect.textContent = incorrectCount;
+      statUnanswered.textContent = unansweredCount;
+
+      showScreen('results');
+    }
+
+    /*****************************************************************
+     * 9. DETAILED ANSWER REVIEW RENDERING
+     *****************************************************************/
+    function renderReviewScreen() {
+      const subject = state.currentSubject;
+      const letters = ['A', 'B', 'C', 'D'];
+
+      reviewSubtitle.textContent = `${subject.name} • Score: ${state.score}/${subject.questions.length}`;
+      reviewList.innerHTML = '';
+
+      subject.questions.forEach((q, idx) => {
+        const userAns = state.userAnswers[idx] || { selectedIndex: null, isCorrect: false, timedOut: true };
+        const isUnanswered = userAns.selectedIndex === null;
+        const isCorrect = userAns.isCorrect;
+
+        // Status pill styling
+        let statusText = 'Unanswered (Timed Out)';
+        let statusClass = 'bg-slate-800 text-slate-300 border-slate-700';
+
+        if (!isUnanswered && isCorrect) {
+          statusText = 'Correct';
+          statusClass = 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
+        } else if (!isUnanswered && !isCorrect) {
+          statusText = 'Incorrect';
+          statusClass = 'bg-rose-500/15 text-rose-300 border-rose-500/30';
+        }
+
+        const userChoiceText = isUnanswered
+          ? 'No answer selected'
+          : `${letters[userAns.selectedIndex]}. ${q.options[userAns.selectedIndex]}`;
+
+        const correctChoiceText = `${letters[q.correctIndex]}. ${q.options[q.correctIndex]}`;
+
+        const card = document.createElement('div');
+        card.className = 'bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4 shadow-md';
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              Question ${idx + 1} &bull; ${q.topic}
+            </span>
+            <span class="px-2.5 py-1 rounded-full text-xs font-semibold border ${statusClass}">
+              ${statusText}
+            </span>
+          </div>
+
+          <h3 class="text-base sm:text-lg font-semibold text-white leading-snug">
+            ${q.question}
+          </h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <div class="p-3.5 rounded-xl border ${
+              isUnanswered
+                ? 'bg-slate-800/60 border-slate-700 text-slate-300'
+                : isCorrect
+                ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-200'
+                : 'bg-rose-500/10 border-rose-500/30 text-rose-200'
+            }">
+              <p class="text-xs uppercase tracking-wider opacity-75 font-semibold mb-1">Your Answer</p>
+              <p class="font-medium">${userChoiceText}</p>
+            </div>
+
+            <div class="p-3.5 rounded-xl border bg-emerald-500/10 border-emerald-500/30 text-emerald-200">
+              <p class="text-xs uppercase tracking-wider opacity-75 font-semibold mb-1">Correct Answer</p>
+              <p class="font-medium">${correctChoiceText}</p>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <span class="font-semibold text-indigo-400">Explanation: </span>${q.explanation}
+          </div>
+        `;
+
+        reviewList.appendChild(card);
+      });
+
+      showScreen('review');
+    }
+
+    /*****************************************************************
+     * 10. EVENT LISTENERS & INITIALIZATION
+     *****************************************************************/
+    startQuizBtn.addEventListener('click', startQuiz);
+    nextQuestionBtn.addEventListener('click', moveToNextQuestion);
+
+    quitQuizBtn.addEventListener('click', () => {
+      clearInterval(state.timerInterval);
+      showScreen('home');
+    });
+
+    reviewAnswersBtn.addEventListener('click', renderReviewScreen);
+    retakeQuizBtn.addEventListener('click', startQuiz);
+    chooseSubjectBtn.addEventListener('click', () => showScreen('home'));
+    backToResultsBtn.addEventListener('click', () => showScreen('results'));
+    reviewHomeBtn.addEventListener('click', () => showScreen('home'));
+
+    // Initialize Home Screen on Page Load
+    renderSubjectCards();
+    updateSelectedSubjectHint();
+  </script>
+</body>
+</html>
